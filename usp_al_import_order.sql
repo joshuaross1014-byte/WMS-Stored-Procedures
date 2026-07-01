@@ -43,8 +43,8 @@ AS
 --*******************************************************************************
 --Stored Procedure: usp_al_import_order
 --*******************************************************************************
---Database Name: AAD
---Database User Name: HJS
+--Database Name: WMS
+--Database User Name: <app_user>
 --*******************************************************************************
 --
 --Target:
@@ -772,7 +772,7 @@ BEGIN CATCH
     SET @v_vchMsg  = N'Error while cleaning up duplicate wh_id orders. '
                    + N'SQL Error = ' + ERROR_MESSAGE();
     -- JR 2026-05-26 (b): Log to t_exception_log instead of usp_log_message
-    -- (usp_log_message writes to t_log which is not present in AAD).
+    -- (usp_log_message writes to t_log which is not present in this database).
     INSERT INTO dbo.t_exception_log
         (tran_type, exception_date, wh_id, description, error_message)
     VALUES
